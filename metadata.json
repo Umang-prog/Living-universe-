@@ -1,0 +1,6 @@
+{
+  "name": "Living Universe",
+  "description": "Where Ancient Wisdom Meets Living Science — an atmospheric mobile-first journey unifying Vāṇmaya and Living Science through a dedicated Dual-Wing archive and reader.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

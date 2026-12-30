@@ -1,0 +1,1185 @@
+@import "tailwindcss";
+@custom-variant dark (&:where(.dark, .dark *));
+
+@theme {
+  --breakpoint-xs: 22.5rem;
+  --font-display: "Cormorant Garamond", "Noto Serif Devanagari", Georgia, serif;
+  --font-devanagari: "Noto Serif Devanagari", "Cormorant Garamond", serif;
+  --font-sans: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, sans-serif;
+  --font-mono: "IBM Plex Mono", ui-monospace, SFMono-Regular, monospace;
+}
+
+@layer base {
+  html {
+    background-color: #05070d;
+    color: #f5efe4;
+    font-family: var(--font-sans);
+    scroll-behavior: auto;
+    overscroll-behavior: none;
+    overscroll-behavior-x: none;
+    overscroll-behavior-y: none;
+    touch-action: pan-x pan-y;
+    -webkit-text-size-adjust: 100%;
+    text-size-adjust: 100%;
+    -webkit-tap-highlight-color: transparent;
+    transition: background-color 220ms ease, color 220ms ease;
+  }
+
+  @media (max-width: 430px) {
+    html {
+      font-size: 14px;
+    }
+  }
+
+  @media (min-width: 431px) and (max-width: 639px) {
+    html {
+      font-size: 15px;
+    }
+  }
+
+  html[data-theme="vedic-modern"] {
+    background-color: #f6f2e9;
+    color: #1c1b18;
+  }
+
+  body {
+    background-color: #05070d;
+    overflow-x: hidden;
+    overscroll-behavior: none;
+    overscroll-behavior-x: none;
+    overscroll-behavior-y: none;
+    touch-action: pan-x pan-y;
+    -webkit-overflow-scrolling: touch;
+    letter-spacing: 0.008em;
+    transition: background-color 280ms ease, color 280ms ease;
+  }
+
+  button,
+  a,
+  input,
+  select,
+  textarea,
+  [role="button"] {
+    touch-action: manipulation;
+  }
+
+  html[data-theme="vedic-modern"] body {
+    background-color: #f6f2e9;
+    color: #1c1b18;
+  }
+}
+
+/* ============================================================================
+   Hyper-Animated Cyber-Vedic GPU-Composited Keyframes
+   ============================================================================ */
+
+@keyframes slow-camera-drift {
+  0% {
+    transform: scale(1.04) translate3d(-1.8%, -1.1%, 0);
+  }
+  50% {
+    transform: scale(1.14) translate3d(1.8%, 1.1%, 0);
+  }
+  100% {
+    transform: scale(1.04) translate3d(-1.8%, -1.1%, 0);
+  }
+}
+
+@keyframes yantra-spin-cw {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@keyframes yantra-spin-ccw {
+  from {
+    transform: rotate(360deg);
+  }
+  to {
+    transform: rotate(0deg);
+  }
+}
+
+@keyframes energy-breathe {
+  0%,
+  100% {
+    opacity: 0.42;
+    transform: scale(0.975);
+  }
+  50% {
+    opacity: 0.88;
+    transform: scale(1.03);
+  }
+}
+
+@keyframes radar-wave {
+  0% {
+    transform: scale(0.55);
+    opacity: 0.72;
+  }
+  100% {
+    transform: scale(1.42);
+    opacity: 0;
+  }
+}
+
+@keyframes hud-trail-right {
+  0% {
+    transform: translateX(-115%);
+    opacity: 0;
+  }
+  18% {
+    opacity: 1;
+  }
+  82% {
+    opacity: 1;
+  }
+  100% {
+    transform: translateX(225%);
+    opacity: 0;
+  }
+}
+
+@keyframes hud-trail-left {
+  0% {
+    transform: translateX(225%);
+    opacity: 0;
+  }
+  18% {
+    opacity: 1;
+  }
+  82% {
+    opacity: 1;
+  }
+  100% {
+    transform: translateX(-115%);
+    opacity: 0;
+  }
+}
+
+@keyframes holo-float {
+  0%,
+  100% {
+    transform: translate3d(0, 0, 0);
+  }
+  50% {
+    transform: translate3d(0, -7px, 0);
+  }
+}
+
+@keyframes bindu-glow {
+  0%,
+  100% {
+    opacity: 0.65;
+    filter: drop-shadow(0 0 6px rgba(242, 184, 75, 0.75));
+  }
+  50% {
+    opacity: 1;
+    filter: drop-shadow(0 0 14px rgba(56, 212, 255, 0.9));
+  }
+}
+
+@keyframes horizon-pulse {
+  0%,
+  100% {
+    opacity: 0.35;
+    transform: translateY(0) scaleY(0.9);
+  }
+  50% {
+    opacity: 0.78;
+    transform: translateY(-4px) scaleY(1.3);
+  }
+}
+
+@keyframes atmo-backdrop-in {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 0.86;
+  }
+}
+
+.atmo-camera-plate {
+  will-change: transform;
+  backface-visibility: hidden;
+  -webkit-backface-visibility: hidden;
+  transform-origin: center center;
+}
+
+.atmo-beam-layer {
+  will-change: transform;
+  backface-visibility: hidden;
+  -webkit-backface-visibility: hidden;
+}
+
+.atmo-backdrop-fade {
+  animation: atmo-backdrop-in 700ms cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.animate-camera-drift {
+  animation: slow-camera-drift 28s ease-in-out infinite;
+  will-change: transform;
+}
+
+/* On phones, the main AtmosphericStage already provides smooth camera drift;
+   pause duplicate inner-card backdrop drift to keep touch scrolling locked at 120Hz. */
+@media (max-width: 639px) {
+  .animate-camera-drift {
+    animation: none;
+    will-change: auto;
+  }
+}
+
+.animate-yantra-cw {
+  animation: yantra-spin-cw 48s linear infinite;
+}
+
+.animate-yantra-ccw {
+  animation: yantra-spin-ccw 36s linear infinite;
+}
+
+.animate-yantra-mid {
+  animation: yantra-spin-cw 28s linear infinite;
+}
+
+.animate-yantra-fast {
+  animation: yantra-spin-ccw 20s linear infinite;
+}
+
+.animate-energy-breathe {
+  animation: energy-breathe 7.5s ease-in-out infinite;
+}
+
+.animate-radar-wave {
+  animation: radar-wave 5.2s cubic-bezier(0.16, 1, 0.3, 1) infinite;
+}
+
+.animate-radar-wave-delayed {
+  animation: radar-wave 5.2s cubic-bezier(0.16, 1, 0.3, 1) 2.6s infinite;
+}
+
+.animate-hud-trail-right {
+  animation: hud-trail-right 7.5s cubic-bezier(0.4, 0, 0.2, 1) infinite;
+}
+
+.animate-hud-trail-left {
+  animation: hud-trail-left 8.5s cubic-bezier(0.4, 0, 0.2, 1) 1.4s infinite;
+}
+
+.animate-holo-float {
+  animation: holo-float 6.5s ease-in-out infinite;
+}
+
+.animate-bindu-glow {
+  animation: bindu-glow 4.8s ease-in-out infinite;
+}
+
+.animate-horizon-pulse {
+  animation: horizon-pulse 6.2s ease-in-out infinite;
+}
+
+.animate-card-3d-drift {
+  animation: none;
+  will-change: auto;
+}
+
+/* Dramatic Specular Rim-Light Glass Surfaces (Dark Observatory) */
+.atmo-hero-obsidian {
+  background: linear-gradient(
+    158deg,
+    rgba(11, 16, 30, 0.78) 0%,
+    rgba(7, 10, 19, 0.84) 54%,
+    rgba(5, 7, 14, 0.90) 100%
+  );
+  box-shadow:
+    inset 0 1px 0 rgba(255, 236, 194, 0.20),
+    inset 0 -1px 0 rgba(56, 212, 255, 0.10),
+    0 24px 64px rgba(0, 0, 0, 0.65),
+    0 0 42px rgba(242, 184, 75, 0.08);
+}
+
+.atmo-portal-gold {
+  box-shadow:
+    inset 0 1px 0 rgba(255, 224, 153, 0.26),
+    inset 0 0 36px rgba(242, 184, 75, 0.08),
+    0 18px 46px rgba(0, 0, 0, 0.66);
+}
+
+.atmo-portal-cyan {
+  box-shadow:
+    inset 0 1px 0 rgba(156, 235, 255, 0.24),
+    inset 0 0 36px rgba(56, 212, 255, 0.08),
+    0 18px 46px rgba(0, 0, 0, 0.66);
+}
+
+.atmo-card-dark-gold {
+  box-shadow:
+    inset 0 1px 0 rgba(255, 224, 153, 0.14),
+    0 10px 28px rgba(0, 0, 0, 0.50);
+}
+
+.atmo-card-dark-cyan {
+  box-shadow:
+    inset 0 1px 0 rgba(156, 235, 255, 0.14),
+    0 10px 28px rgba(0, 0, 0, 0.50);
+}
+
+@media (hover: hover) {
+  .atmo-portal-gold:hover {
+    box-shadow:
+      inset 0 1px 0 rgba(255, 230, 168, 0.42),
+      inset 0 0 46px rgba(242, 184, 75, 0.16),
+      0 22px 58px rgba(0, 0, 0, 0.72),
+      0 0 32px rgba(242, 184, 75, 0.14);
+  }
+  .atmo-portal-cyan:hover {
+    box-shadow:
+      inset 0 1px 0 rgba(176, 240, 255, 0.40),
+      inset 0 0 46px rgba(56, 212, 255, 0.15),
+      0 22px 58px rgba(0, 0, 0, 0.72),
+      0 0 32px rgba(56, 212, 255, 0.14);
+  }
+}
+
+.card-contain {
+  touch-action: pan-x pan-y;
+  contain: layout style paint;
+}
+
+.verse-contain {
+  touch-action: pan-y;
+  contain: layout style;
+}
+
+.index-row-contain {
+  contain: layout style paint;
+  content-visibility: auto;
+  contain-intrinsic-size: auto 46px;
+}
+
+/* Skip off-screen layout & paint for below-the-fold sections on mobile viewports */
+@media (max-width: 1023px) {
+  .section-contain {
+    content-visibility: auto;
+    contain-intrinsic-size: auto 420px;
+  }
+
+  .atmo-hero-obsidian {
+    box-shadow:
+      inset 0 1px 0 rgba(255, 236, 194, 0.18),
+      0 12px 28px rgba(0, 0, 0, 0.56);
+  }
+
+  .atmo-portal-gold,
+  .atmo-portal-cyan {
+    box-shadow:
+      inset 0 1px 0 rgba(255, 236, 194, 0.20),
+      0 10px 24px rgba(0, 0, 0, 0.54);
+  }
+}
+
+.reader-chip-rail {
+  touch-action: pan-x pan-y;
+  overscroll-behavior-x: contain;
+  -webkit-overflow-scrolling: touch;
+  scroll-snap-type: x proximity;
+}
+
+.touch-scrolling {
+  -webkit-overflow-scrolling: touch;
+  overscroll-behavior-y: contain;
+  overscroll-behavior-x: none;
+}
+
+.reader-scroll-container {
+  overflow-y: auto;
+  overflow-x: hidden;
+  overflow-anchor: auto;
+  -webkit-overflow-scrolling: touch;
+  overscroll-behavior: contain;
+  overscroll-behavior-y: contain;
+  overscroll-behavior-x: none;
+  touch-action: pan-x pan-y;
+  scroll-behavior: auto;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-camera-drift,
+  .animate-yantra-cw,
+  .animate-yantra-ccw,
+  .animate-yantra-mid,
+  .animate-yantra-fast,
+  .animate-energy-breathe,
+  .animate-radar-wave,
+  .animate-radar-wave-delayed,
+  .animate-hud-trail-right,
+  .animate-hud-trail-left,
+  .animate-holo-float,
+  .animate-bindu-glow,
+  .animate-horizon-pulse,
+  .animate-card-3d-drift,
+  .chant-cadence-surface {
+    animation: none !important;
+    transform: none !important;
+    opacity: 1 !important;
+  }
+}
+
+.font-devanagari {
+  font-family: var(--font-devanagari);
+}
+
+/* Safe-area, no-zoom, touch chrome, fixed dock & horizontal Android snap rails */
+.no-zoom {
+  touch-action: pan-x pan-y;
+  overscroll-behavior: none;
+}
+
+.pb-safe {
+  padding-bottom: max(env(safe-area-inset-bottom, 0px), 0.5rem);
+}
+
+.nav-dock-fixed {
+  position: fixed;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  touch-action: none;
+  overscroll-behavior: none;
+  transform: translate3d(0, 0, 0);
+  -webkit-transform: translate3d(0, 0, 0);
+  backface-visibility: hidden;
+  -webkit-backface-visibility: hidden;
+  will-change: transform;
+  isolation: isolate;
+}
+
+.app-chrome-no-select {
+  user-select: none;
+  -webkit-user-select: none;
+  -webkit-touch-callout: none;
+}
+
+.android-shelf-rail {
+  display: flex;
+  flex-wrap: nowrap;
+  gap: 0.625rem;
+  overflow-x: auto;
+  overflow-y: hidden;
+  overscroll-behavior-x: contain;
+  touch-action: pan-x pan-y;
+  scroll-snap-type: x proximity;
+  -webkit-overflow-scrolling: touch;
+  scrollbar-width: none;
+}
+
+.android-shelf-rail::-webkit-scrollbar {
+  display: none;
+}
+
+.android-shelf-item {
+  scroll-snap-align: start;
+  flex: 0 0 auto;
+  touch-action: pan-x pan-y;
+}
+
+.android-shelf-rail .card-contain {
+  touch-action: pan-x pan-y;
+}
+
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+
+.text-balance {
+  text-wrap: balance;
+}
+
+/* ============================================================================
+   Knowledge Hub Shell (Container Query) & Spatial Adaptive Grid Rules
+   ============================================================================ */
+
+.kh-shell {
+  container-type: inline-size;
+  container-name: kh-shell;
+  width: 100%;
+}
+
+/* Adjust grid-cols-1 md:grid-cols-2 lg:grid-cols-12 responsive layout so spatial composition activates on mobile containers */
+.kh-shell .grid-cols-1.md\:grid-cols-2.lg\:grid-cols-12 {
+  grid-template-columns: repeat(1, minmax(0, 1fr));
+}
+
+@container kh-shell (min-width: 320px) {
+  .kh-shell .grid-cols-1.md\:grid-cols-2.lg\:grid-cols-12 {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@container kh-shell (min-width: 1024px) {
+  .kh-shell .grid-cols-1.md\:grid-cols-2.lg\:grid-cols-12 {
+    grid-template-columns: repeat(12, minmax(0, 1fr));
+  }
+}
+
+.kh-shell .grid-cols-1.md\:grid-cols-2.lg\:grid-cols-12 > div {
+  grid-column: 1 / -1;
+}
+
+/* 2-Column Grid: 1-col on narrow phones (< 480px) or 2-col on wider viewports */
+.cq-grid-2col {
+  display: grid;
+  grid-template-columns: repeat(1, minmax(0, 1fr));
+  gap: 0.75rem;
+}
+
+@container kh-shell (min-width: 480px) {
+  .cq-grid-2col {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 0.875rem;
+  }
+}
+
+@container kh-shell (min-width: 680px) {
+  .cq-grid-2col {
+    gap: 1.25rem;
+  }
+}
+
+/* 4-Column Grid: 2x2 compact spatial composition on mobile containers (>= 320px), 4 cols on tablet/desktop */
+.cq-grid-4col {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0.625rem;
+}
+
+@container kh-shell (min-width: 320px) {
+  .cq-grid-4col {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 0.625rem;
+  }
+}
+
+@container kh-shell (min-width: 680px) {
+  .cq-grid-4col {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 1rem;
+  }
+}
+
+/* Cards Grid: Single-column Android list rows on mobile (< 560px), 2-col tablet, 3-col desktop */
+.cq-grid-cards {
+  display: grid;
+  grid-template-columns: repeat(1, minmax(0, 1fr));
+  gap: 0.625rem;
+}
+
+@container kh-shell (min-width: 560px) {
+  .cq-grid-cards {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 1rem;
+  }
+}
+
+@container kh-shell (min-width: 860px) {
+  .cq-grid-cards {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 1.25rem;
+  }
+}
+
+/* ============================================================================
+   Sacred Manuscript Typography & Physical Substrate Textures
+   ============================================================================ */
+
+/* Theme 1: Bhojpatra (Himalayan Birch Bark — Reed Pen Calligraphy) */
+.font-bhojpatra-title {
+  font-family: "Tiro Devanagari Sanskrit", "Cormorant Garamond", serif;
+  letter-spacing: 0.015em;
+}
+.font-bhojpatra-sa {
+  font-family: "Tiro Devanagari Sanskrit", "Noto Serif Devanagari", serif;
+  font-feature-settings: "kern" 1, "liga" 1;
+}
+.font-bhojpatra-en {
+  font-family: "Cormorant Garamond", Georgia, serif;
+}
+
+/* Theme 2: Tamrapatra (Engraved Royal Copper Plate — Chiseled Epigraphic Script) */
+.font-tamrapatra-title {
+  font-family: "Cinzel", "Yatra One", serif;
+  letter-spacing: 0.06em;
+}
+.font-tamrapatra-sa {
+  font-family: "Gotu", "Noto Serif Devanagari", sans-serif;
+  letter-spacing: 0.025em;
+}
+.font-tamrapatra-en {
+  font-family: "Cinzel", "EB Garamond", serif;
+  letter-spacing: 0.02em;
+}
+
+/* Theme 3: Matha Pothi (Temple Saffron Manuscript — Traditional Hand-Brushed Pothi) */
+.font-pothi-title {
+  font-family: "Yatra One", "EB Garamond", serif;
+  letter-spacing: 0.02em;
+}
+.font-pothi-sa {
+  font-family: "Noto Serif Devanagari", serif;
+}
+.font-pothi-en {
+  font-family: "EB Garamond", Georgia, serif;
+}
+
+/* Theme 4: Ashma Phalaka (Carved Obsidian Temple Pillar — Gold Inlaid Inscription) */
+.font-ashma-title {
+  font-family: "Cinzel", "Tiro Devanagari Sanskrit", serif;
+  letter-spacing: 0.07em;
+}
+.font-ashma-sa {
+  font-family: "Tiro Devanagari Sanskrit", "Noto Serif Devanagari", serif;
+  letter-spacing: 0.02em;
+}
+.font-ashma-en {
+  font-family: "EB Garamond", "Plus Jakarta Sans", serif;
+}
+
+/* 1. Bhojpatra Physical Birch-Bark Surface (Natural Lenticels & Fibrous Striations) */
+.surface-bhojpatra {
+  background-color: #ebd5a7;
+  background-image:
+    radial-gradient(ellipse at 18% 22%, rgba(168, 98, 42, 0.16) 0%, transparent 48%),
+    radial-gradient(ellipse at 82% 78%, rgba(135, 72, 24, 0.22) 0%, transparent 52%),
+    repeating-linear-gradient(
+      1.5deg,
+      rgba(120, 68, 26, 0.06) 0px,
+      rgba(120, 68, 26, 0.06) 1px,
+      transparent 1px,
+      transparent 9px
+    ),
+    repeating-linear-gradient(
+      180deg,
+      rgba(95, 52, 18, 0.045) 0px,
+      transparent 2px,
+      rgba(255, 243, 214, 0.25) 4px,
+      transparent 14px
+    ),
+    linear-gradient(135deg, #f5e4bc 0%, #ebd29d 48%, #dfb97a 100%);
+  box-shadow:
+    inset 0 0 55px rgba(104, 52, 14, 0.34),
+    inset 0 0 12px rgba(78, 35, 8, 0.42),
+    0 28px 75px rgba(0, 0, 0, 0.85);
+}
+
+/* Birch Bark Lenticel Nodes Overlay */
+.lenticels-bhojpatra {
+  background-image:
+    radial-gradient(18px 2px at 14% 18%, rgba(110, 52, 20, 0.28) 40%, transparent 100%),
+    radial-gradient(26px 2.5px at 74% 12%, rgba(110, 52, 20, 0.24) 40%, transparent 100%),
+    radial-gradient(22px 2px at 38% 46%, rgba(110, 52, 20, 0.22) 40%, transparent 100%),
+    radial-gradient(30px 2.5px at 82% 62%, rgba(110, 52, 20, 0.28) 40%, transparent 100%),
+    radial-gradient(19px 2px at 23% 81%, rgba(110, 52, 20, 0.25) 40%, transparent 100%),
+    radial-gradient(25px 2px at 64% 88%, rgba(110, 52, 20, 0.22) 40%, transparent 100%);
+}
+
+/* 2. Tamrapatra Physical Hammered Copper-Plate Surface */
+.surface-tamarapatra {
+  background-color: #c88755;
+  background-image:
+    radial-gradient(circle at 0% 0%, rgba(45, 118, 96, 0.22) 0%, transparent 26%),
+    radial-gradient(circle at 100% 100%, rgba(45, 118, 96, 0.25) 0%, transparent 28%),
+    radial-gradient(ellipse at 32% 28%, rgba(255, 218, 175, 0.42) 0%, transparent 45%),
+    radial-gradient(ellipse at 72% 68%, rgba(112, 48, 14, 0.36) 0%, transparent 55%),
+    repeating-linear-gradient(
+      0deg,
+      rgba(68, 26, 6, 0.055) 0px,
+      rgba(255, 222, 186, 0.07) 1px,
+      transparent 2px,
+      transparent 4px
+    ),
+    linear-gradient(128deg, #dda372 0%, #c6834e 38%, #d89b68 68%, #a96534 100%);
+  box-shadow:
+    inset 0 2px 3px rgba(255, 232, 204, 0.65),
+    inset 0 -3px 8px rgba(45, 15, 3, 0.75),
+    inset 0 0 48px rgba(62, 22, 4, 0.48),
+    0 30px 80px rgba(0, 0, 0, 0.92);
+}
+
+.ink-engraved-copper {
+  text-shadow:
+    0 1px 0 rgba(255, 228, 196, 0.48),
+    0 -1px 1px rgba(32, 10, 2, 0.65);
+}
+
+/* 3. Matha Pothi Physical Hand-Pressed Turmeric Rag-Paper with Scribe Rulings */
+.surface-pothi {
+  background-color: #fcf1d8;
+  background-image:
+    repeating-linear-gradient(
+      180deg,
+      transparent 0px,
+      transparent 31px,
+      rgba(184, 56, 24, 0.11) 31px,
+      rgba(184, 56, 24, 0.11) 32px
+    ),
+    radial-gradient(ellipse at 50% 0%, rgba(245, 158, 11, 0.14) 0%, transparent 60%),
+    linear-gradient(180deg, #fff7e5 0%, #faebd0 52%, #f3dcb3 100%);
+  box-shadow:
+    inset 0 0 38px rgba(176, 82, 22, 0.22),
+    inset 0 0 0 3px rgba(184, 56, 24, 0.28),
+    0 28px 75px rgba(0, 0, 0, 0.85);
+}
+
+/* 4. Ashma Phalaka Carved Black Obsidian Stone Tablet with Molten Gold Leaf */
+.surface-ashma {
+  background-color: #090c14;
+  background-image:
+    radial-gradient(ellipse at 25% 15%, rgba(242, 184, 75, 0.12) 0%, transparent 45%),
+    radial-gradient(ellipse at 80% 85%, rgba(56, 212, 255, 0.08) 0%, transparent 45%),
+    repeating-linear-gradient(
+      135deg,
+      rgba(255, 255, 255, 0.018) 0px,
+      rgba(255, 255, 255, 0.018) 1px,
+      transparent 1px,
+      transparent 11px
+    ),
+    linear-gradient(160deg, #121726 0%, #090c14 48%, #05070c 100%);
+  box-shadow:
+    inset 0 1px 2px rgba(242, 184, 75, 0.38),
+    inset 0 0 50px rgba(0, 0, 0, 0.92),
+    0 30px 90px rgba(0, 0, 0, 0.96);
+}
+
+.ink-inlaid-gold {
+  text-shadow:
+    0 2px 14px rgba(242, 184, 75, 0.28),
+    0 -1px 1px rgba(0, 0, 0, 0.95);
+}
+
+/* Physical Multi-Page Codex Stack Effects */
+.book-codex-stack-light {
+  box-shadow:
+    -6px 6px 0 -1px #d9c08c,
+    -12px 12px 0 -2px #bfa36b,
+    6px 6px 0 -1px #d9c08c,
+    12px 12px 0 -2px #bfa36b,
+    0 32px 80px rgba(0, 0, 0, 0.88);
+}
+
+.book-codex-stack-copper {
+  box-shadow:
+    -5px 6px 0 -1px #9c5b2b,
+    -10px 12px 0 -2px #733f18,
+    5px 6px 0 -1px #9c5b2b,
+    10px 12px 0 -2px #733f18,
+    0 32px 85px rgba(0, 0, 0, 0.94);
+}
+
+.book-codex-stack-dark {
+  box-shadow:
+    -5px 6px 0 -1px #171e30,
+    -10px 12px 0 -2px #0d121f,
+    5px 6px 0 -1px #171e30,
+    10px 12px 0 -2px #0d121f,
+    0 35px 95px rgba(0, 0, 0, 0.98);
+}
+
+/* Editorial Dropcap for Reading Chamber */
+.editorial-dropcap::first-letter {
+  float: left;
+  font-family: "Tiro Devanagari Sanskrit", "Cormorant Garamond", serif;
+  font-size: 3.1rem;
+  line-height: 0.86;
+  padding-top: 4px;
+  padding-right: 12px;
+  padding-bottom: 2px;
+  font-weight: 700;
+  color: #f2b84b;
+}
+
+/* Subtle Rhythmic Chanting Cadence Breathing for EntryReader Mantra Containers */
+@keyframes chant-cadence-breathe {
+  0%,
+  100% {
+    opacity: 0.965;
+    transform: scale(1) translateZ(0);
+  }
+  42% {
+    opacity: 1;
+    transform: scale(1.003) translateZ(0);
+  }
+  58% {
+    opacity: 0.995;
+    transform: scale(1.002) translateZ(0);
+  }
+}
+
+.chant-cadence-surface {
+  animation: none;
+}
+
+/* Traditional Vedic Svara Typographic Under-Dots & Markers
+   Uses inline positioning so Devanagari shirorekha and conjunct shaping remain unbroken. */
+.svara-akshar {
+  position: relative;
+  display: inline;
+  transition: color 160ms ease;
+}
+
+.svara-akshar::after {
+  content: "";
+  position: absolute;
+  left: 50%;
+  bottom: -0.14em;
+  transform: translateX(-50%);
+  pointer-events: none;
+}
+
+/* Udātta (High Pitch): Sacred ochre-gold tint + refined centered under-dot */
+.svara-udatta {
+  color: #ffe49e;
+}
+
+.svara-udatta::after {
+  width: 0.16em;
+  height: 0.16em;
+  min-width: 3px;
+  min-height: 3px;
+  border-radius: 9999px;
+  background-color: #f2b84b;
+}
+
+/* Anudātta (Low Pitch): Warm vermilion-terracotta tint + crisp low under-bar */
+.svara-anudatta {
+  color: #f7b299;
+}
+
+.svara-anudatta::after {
+  width: 0.42em;
+  height: 0.085em;
+  min-width: 7px;
+  min-height: 2px;
+  border-radius: 9999px;
+  background-color: #e67e5d;
+  opacity: 0.92;
+}
+
+/* Svarita (Rising-Falling Glide): Celestial sky-teal tint + subtle diamond under-marker */
+.svara-svarita {
+  color: #b5e6f2;
+}
+
+.svara-svarita::after {
+  width: 0.17em;
+  height: 0.17em;
+  min-width: 3.5px;
+  min-height: 3.5px;
+  border-radius: 1px;
+  transform: translateX(-50%) rotate(45deg);
+  background-color: #63cde8;
+}
+
+/* ============================================================================
+   Vedic Modern Theme — Illuminated Archival Sanctum & Adaptive Sandhyā Moods
+   ============================================================================ */
+
+html[data-theme="vedic-modern"] {
+  --vm-bg: #f5f0e3;
+  --vm-surface: #fdfbf4;
+  --vm-surface-2: #efe5d0;
+  --vm-border: #d5c29d;
+  --vm-border-strong: #b68a3e;
+  --vm-ink: #1b1813;
+  --vm-ink-muted: #524a3e;
+  --vm-accent: #124834;
+  --vm-accent-hover: #0d3627;
+  --vm-accent-soft: rgba(18, 72, 52, 0.1);
+  --vm-gold: #9d6b18;
+  --vm-gold-bright: #cf962e;
+  --vm-gold-soft: rgba(157, 107, 24, 0.15);
+  --vm-filigree-stroke: #b98628;
+  --vm-filigree-hi: #e2b85b;
+  --vm-filigree-ring: rgba(185, 134, 40, 0.28);
+  --vm-vermilion: #a83823;
+  --vm-glow-1: rgba(18, 72, 52, 0.09);
+  --vm-glow-2: rgba(207, 150, 46, 0.22);
+  --vm-glow-3: rgba(168, 56, 35, 0.08);
+  --vm-scrim-start: rgba(253, 251, 244, 0.92);
+  --vm-scrim-mid: rgba(248, 242, 228, 0.72);
+  --vm-scrim-end: rgba(239, 229, 208, 0.34);
+  background-color: var(--vm-bg);
+  color: var(--vm-ink);
+}
+
+html[data-theme="vedic-modern"][data-vedic-mood="surya"] {
+  --vm-bg: #ead6ae;
+  --vm-surface: #f8ebd0;
+  --vm-surface-2: #e4c997;
+  --vm-border: #c59b57;
+  --vm-border-strong: #9c5f14;
+  --vm-ink: #24160a;
+  --vm-ink-muted: #5c3f22;
+  --vm-accent: #8b2814;
+  --vm-accent-hover: #6e1e0e;
+  --vm-accent-soft: rgba(139, 40, 20, 0.12);
+  --vm-gold: #9e5f0c;
+  --vm-gold-bright: #d4891a;
+  --vm-gold-soft: rgba(158, 95, 12, 0.18);
+  --vm-filigree-stroke: #a66210;
+  --vm-filigree-hi: #e5a838;
+  --vm-filigree-ring: rgba(166, 98, 16, 0.38);
+  --vm-vermilion: #a83214;
+  --vm-glow-1: rgba(184, 72, 24, 0.14);
+  --vm-glow-2: rgba(218, 146, 28, 0.28);
+  --vm-glow-3: rgba(139, 40, 20, 0.11);
+  --vm-scrim-start: rgba(248, 235, 208, 0.92);
+  --vm-scrim-mid: rgba(238, 217, 174, 0.72);
+  --vm-scrim-end: rgba(220, 189, 134, 0.36);
+}
+
+html[data-theme="vedic-modern"][data-vedic-mood="sandhya"] {
+  --vm-bg: #dde2ee;
+  --vm-surface: #f2f4fa;
+  --vm-surface-2: #d3d9ea;
+  --vm-border: #aeb8cf;
+  --vm-border-strong: #8f6e30;
+  --vm-ink: #121a2b;
+  --vm-ink-muted: #3f4b63;
+  --vm-accent: #183661;
+  --vm-accent-hover: #102646;
+  --vm-accent-soft: rgba(24, 54, 97, 0.12);
+  --vm-gold: #9a6c1c;
+  --vm-gold-bright: #cfa042;
+  --vm-gold-soft: rgba(154, 108, 28, 0.16);
+  --vm-filigree-stroke: #a67824;
+  --vm-filigree-hi: #dfba64;
+  --vm-filigree-ring: rgba(166, 120, 36, 0.34);
+  --vm-vermilion: #7e2b36;
+  --vm-glow-1: rgba(24, 54, 97, 0.16);
+  --vm-glow-2: rgba(207, 160, 66, 0.22);
+  --vm-glow-3: rgba(46, 62, 114, 0.14);
+  --vm-scrim-start: rgba(242, 244, 250, 0.92);
+  --vm-scrim-mid: rgba(224, 229, 242, 0.74);
+  --vm-scrim-end: rgba(196, 205, 226, 0.36);
+}
+
+html[data-theme="vedic-modern"] body {
+  background-color: var(--vm-bg);
+  color: var(--vm-ink);
+}
+
+@keyframes vedic-sunbeam-drift {
+  0%,
+  100% {
+    opacity: 0.56;
+    transform: translate3d(-1.5%, -1%, 0) scale(1);
+  }
+  50% {
+    opacity: 0.9;
+    transform: translate3d(1.5%, 1.2%, 0) scale(1.04);
+  }
+}
+
+@keyframes vedic-astrolabe-cw {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@keyframes vedic-astrolabe-ccw {
+  from {
+    transform: rotate(360deg);
+  }
+  to {
+    transform: rotate(0deg);
+  }
+}
+
+.animate-vedic-sunbeam {
+  animation: vedic-sunbeam-drift 18s ease-in-out infinite;
+  will-change: transform, opacity;
+}
+
+.animate-vedic-astrolabe-cw {
+  animation: vedic-astrolabe-cw 72s linear infinite;
+}
+
+.animate-vedic-astrolabe-ccw {
+  animation: vedic-astrolabe-ccw 54s linear infinite;
+}
+
+.animate-vedic-mandala-slow {
+  animation: vedic-astrolabe-cw 84s linear infinite;
+}
+
+.animate-vedic-mandala-rev {
+  animation: vedic-astrolabe-ccw 64s linear infinite;
+}
+
+html[data-theme="vedic-modern"] .animate-energy-breathe {
+  animation: none;
+  will-change: auto;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-vedic-sunbeam,
+  .animate-vedic-astrolabe-cw,
+  .animate-vedic-astrolabe-ccw,
+  .animate-vedic-mandala-slow,
+  .animate-vedic-mandala-rev,
+  html[data-theme="vedic-modern"] .animate-energy-breathe {
+    animation: none !important;
+    transform: none !important;
+    filter: none !important;
+    opacity: 1 !important;
+  }
+}
+
+.vedic-modern-paper {
+  background-color: var(--vm-bg, #f5f0e3);
+  background-image:
+    radial-gradient(ellipse 74% 54% at 14% 8%, var(--vm-glow-1, rgba(18, 72, 52, 0.09)) 0%, transparent 64%),
+    radial-gradient(ellipse 72% 54% at 86% 10%, var(--vm-glow-2, rgba(207, 150, 46, 0.22)) 0%, transparent 64%),
+    radial-gradient(ellipse 78% 52% at 50% 98%, var(--vm-glow-3, rgba(168, 56, 35, 0.08)) 0%, transparent 66%),
+    repeating-linear-gradient(
+      0deg,
+      rgba(130, 102, 62, 0.032) 0px,
+      rgba(130, 102, 62, 0.032) 1px,
+      transparent 1px,
+      transparent 30px
+    );
+}
+
+html[data-theme="vedic-modern"] body.vedic-modern-paper {
+  position: relative;
+}
+
+/* Subtle Desktop-Only Laid-Paper Ruling Overlay (skipped on mobile GPUs for 120Hz scroll fluidity) */
+@media (min-width: 1024px) {
+  html[data-theme="vedic-modern"] body.vedic-modern-paper::after {
+    content: "";
+    position: fixed;
+    inset: 0;
+    pointer-events: none;
+    z-index: 1;
+    opacity: 0.42;
+    background-image:
+      repeating-linear-gradient(
+        0deg,
+        rgba(126, 94, 48, 0.024) 0px,
+        rgba(126, 94, 48, 0.024) 1px,
+        transparent 1px,
+        transparent 26px
+      ),
+      radial-gradient(
+        ellipse 88% 84% at 50% 45%,
+        transparent 58%,
+        rgba(124, 92, 46, 0.065) 100%
+      );
+  }
+}
+
+.vedic-modern-card-surface {
+  background: linear-gradient(
+    168deg,
+    var(--vm-surface, #fdfbf4) 0%,
+    var(--vm-surface, #fdfbf4) 56%,
+    var(--vm-surface-2, #efe5d0) 100%
+  );
+  box-shadow:
+    inset 0 1px 0 rgba(255, 253, 248, 0.9),
+    0 2px 10px rgba(28, 25, 21, 0.07);
+}
+
+@media (min-width: 640px) {
+  .vedic-modern-card-surface {
+    box-shadow:
+      inset 0 1px 0 rgba(255, 253, 248, 0.92),
+      inset 0 0 0 1px var(--vm-filigree-ring, rgba(185, 134, 40, 0.28)),
+      0 2px 6px rgba(28, 25, 21, 0.06),
+      0 14px 36px rgba(28, 25, 21, 0.09);
+  }
+}
+
+@media (hover: hover) {
+  .vedic-modern-card-surface:hover {
+    box-shadow:
+      inset 0 1px 0 rgba(255, 253, 248, 0.98),
+      inset 0 0 0 1.5px var(--vm-filigree-stroke, #b98628),
+      0 6px 14px rgba(157, 107, 24, 0.14),
+      0 22px 48px rgba(28, 25, 21, 0.13);
+  }
+}
+
+.vedic-modern-hero-shell {
+  background: linear-gradient(
+    148deg,
+    var(--vm-surface, #fdfbf4) 0%,
+    var(--vm-bg, #f5f0e3) 62%,
+    var(--vm-surface-2, #efe5d0) 100%
+  );
+  border-color: var(--vm-border-strong, #b68a3e);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 254, 250, 0.95),
+    inset 0 0 0 1.5px var(--vm-filigree-ring, rgba(185, 134, 40, 0.28)),
+    0 24px 64px rgba(28, 25, 21, 0.12);
+}
+
+.vedic-gold-ink {
+  background: linear-gradient(125deg, #6e4810 0%, #9f6d20 45%, #c79338 75%, #7a5114 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+.vedic-archival-hairline {
+  background: linear-gradient(
+    90deg,
+    transparent 0%,
+    var(--vm-border-strong, #b68a3e) 20%,
+    var(--vm-filigree-hi, #e2b85b) 50%,
+    var(--vm-border-strong, #b68a3e) 80%,
+    transparent 100%
+  );
+}
+
+/* Readable editorial Vedic Svara ink colors on warm ivory parchment surfaces */
+html[data-theme="vedic-modern"] .svara-udatta {
+  color: #8a5a14;
+}
+
+html[data-theme="vedic-modern"] .svara-udatta::after {
+  background-color: #9a691c;
+}
+
+html[data-theme="vedic-modern"] .svara-anudatta {
+  color: #9b3d26;
+}
+
+html[data-theme="vedic-modern"] .svara-anudatta::after {
+  background-color: #a8452c;
+}
+
+html[data-theme="vedic-modern"] .svara-svarita {
+  color: #15594c;
+}
+
+html[data-theme="vedic-modern"] .svara-svarita::after {
+  background-color: #196b5c;
+}
+
+html[data-theme="vedic-modern"] .editorial-dropcap::first-letter {
+  color: var(--vm-accent, #134633);
+}

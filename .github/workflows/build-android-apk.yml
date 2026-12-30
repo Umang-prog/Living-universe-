@@ -1,0 +1,153 @@
+name: Build Android APK
+
+on:
+  push:
+    branches:
+      - main
+      - master
+    tags:
+      - 'v*'
+  workflow_dispatch:
+    inputs:
+      release_note:
+        description: 'Optional note for the GitHub Release'
+        required: false
+        default: 'Automated Android APK build'
+
+permissions:
+  contents: write
+
+concurrency:
+  group: android-apk-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  build-apk:
+    name: Build & Publish Living Universe APK
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Node.js 24
+        uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+
+      - name: Set up Java 21 (Temurin)
+        uses: actions/setup-java@v4
+        with:
+          distribution: 'temurin'
+          java-version: '21'
+
+      - name: Set up Gradle cache
+        uses: gradle/actions/setup-gradle@v4
+
+      - name: Set up Android SDK
+        uses: android-actions/setup-android@v3
+
+      - name: Install Android SDK Platform 37 & Build Tools
+        run: |
+          yes | sdkmanager --licenses > /dev/null || true
+          sdkmanager "platform-tools" "platforms;android-37" "build-tools;36.0.0" || sdkmanager "platform-tools" "platforms;android-37"
+
+      - name: Ensure ImageMagick is available for app icons
+        run: |
+          if ! command -v magick >/dev/null 2>&1 && ! command -v convert >/dev/null 2>&1; then
+            sudo apt-get update -y && sudo apt-get install -y imagemagick
+          fi
+
+      - name: Install npm dependencies
+        run: npm install --legacy-peer-deps
+
+      - name: Build production web bundle
+        run: npm run build
+
+      - name: Sync Capacitor Android project
+        run: |
+          if [ ! -d "android" ]; then
+            npx cap add android
+          fi
+          npx cap sync android
+          node scripts/prepare-android-branding.mjs
+
+      - name: Compute APK metadata
+        id: meta
+        run: |
+          if [[ "${GITHUB_REF}" == refs/tags/v* ]]; then
+            VERSION="${GITHUB_REF_NAME}"
+            IS_TAG="true"
+          else
+            VERSION="v1.0.${GITHUB_RUN_NUMBER}"
+            IS_TAG="false"
+          fi
+          echo "version=${VERSION}" >> "$GITHUB_OUTPUT"
+          echo "is_tag=${IS_TAG}" >> "$GITHUB_OUTPUT"
+
+      - name: Build Android APK
+        id: gradle_build
+        env:
+          KEYSTORE_BASE64: ${{ secrets.ANDROID_KEYSTORE_BASE64 }}
+          KEYSTORE_PASSWORD: ${{ secrets.ANDROID_KEYSTORE_PASSWORD }}
+          KEY_ALIAS: ${{ secrets.ANDROID_KEY_ALIAS }}
+          KEY_PASSWORD: ${{ secrets.ANDROID_KEY_PASSWORD }}
+        run: |
+          chmod +x android/gradlew
+          mkdir -p out-apk
+          if [ -n "$KEYSTORE_BASE64" ] && [ -n "$KEYSTORE_PASSWORD" ] && [ -n "$KEY_ALIAS" ] && [ -n "$KEY_PASSWORD" ]; then
+            echo "Signing release APK with configured GitHub Secrets keystore..."
+            echo "$KEYSTORE_BASE64" | base64 --decode > android/app/release-keystore.jks
+            (
+              cd android
+              ./gradlew assembleRelease --no-daemon \
+                -Pandroid.injected.signing.store.file="$(pwd)/app/release-keystore.jks" \
+                -Pandroid.injected.signing.store.password="$KEYSTORE_PASSWORD" \
+                -Pandroid.injected.signing.key.alias="$KEY_ALIAS" \
+                -Pandroid.injected.signing.key.password="$KEY_PASSWORD"
+            )
+            cp android/app/build/outputs/apk/release/app-release.apk "out-apk/LivingUniverse.apk"
+            cp android/app/build/outputs/apk/release/app-release.apk "out-apk/LivingUniverse-${{ steps.meta.outputs.version }}.apk"
+            rm -f android/app/release-keystore.jks
+            echo "build_type=release-signed" >> "$GITHUB_OUTPUT"
+          else
+            echo "Building directly installable debug-signed APK (no keystore secret required)..."
+            (
+              cd android
+              ./gradlew assembleDebug --no-daemon
+            )
+            cp android/app/build/outputs/apk/debug/app-debug.apk "out-apk/LivingUniverse.apk"
+            cp android/app/build/outputs/apk/debug/app-debug.apk "out-apk/LivingUniverse-${{ steps.meta.outputs.version }}.apk"
+            echo "build_type=direct-install-debug" >> "$GITHUB_OUTPUT"
+          fi
+          ls -lh out-apk/
+
+      - name: Upload APK as GitHub Actions Artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: LivingUniverse-APK-${{ steps.meta.outputs.version }}
+          path: out-apk/LivingUniverse-${{ steps.meta.outputs.version }}.apk
+          retention-days: 30
+          if-no-files-found: error
+
+      - name: Publish Direct-Download APK to GitHub Releases (latest)
+        uses: softprops/action-gh-release@v2
+        if: github.event_name == 'push' || github.event_name == 'workflow_dispatch'
+        with:
+          tag_name: ${{ steps.meta.outputs.is_tag == 'true' && steps.meta.outputs.version || 'latest-apk' }}
+          name: "Living Universe Android APK (${{ steps.meta.outputs.version }})"
+          body: |
+            ### Direct APK Download
+            Tap **`LivingUniverse.apk`** below to download and install directly on Android (Android 8.0+).
+
+            - **Version:** `${{ steps.meta.outputs.version }}`
+            - **Build type:** `${{ steps.gradle_build.outputs.build_type }}`
+            - **Offline archive included:** Yes (Vāṇmaya + Science assets bundled)
+            ${{ inputs.release_note && format('- **Note:** {0}', inputs.release_note) || '' }}
+          draft: false
+          prerelease: false
+          make_latest: "true"
+          files: |
+            out-apk/LivingUniverse.apk
+            out-apk/LivingUniverse-${{ steps.meta.outputs.version }}.apk

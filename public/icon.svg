@@ -1,0 +1,75 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" width="512" height="512">
+  <defs>
+    <radialGradient id="bgGlow" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#141B2D" />
+      <stop offset="65%" stop-color="#080C15" />
+      <stop offset="100%" stop-color="#05070D" />
+    </radialGradient>
+    <radialGradient id="goldAura" cx="50%" cy="50%" r="40%">
+      <stop offset="0%" stop-color="#F2B84B" stop-opacity="0.35" />
+      <stop offset="100%" stop-color="#F2B84B" stop-opacity="0" />
+    </radialGradient>
+    <linearGradient id="goldGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#FFE8B2" />
+      <stop offset="50%" stop-color="#F2B84B" />
+      <stop offset="100%" stop-color="#C28522" />
+    </linearGradient>
+    <linearGradient id="cyanGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#C2F3FF" />
+      <stop offset="50%" stop-color="#38D4FF" />
+      <stop offset="100%" stop-color="#0088CC" />
+    </linearGradient>
+    <filter id="glow" x="-20%" y="-20%" width="140%" height="140%">
+      <feGaussianBlur stdDeviation="8" result="blur" />
+      <feComposite in="SourceGraphic" in2="blur" operator="over" />
+    </filter>
+  </defs>
+
+  <!-- Background Canvas -->
+  <rect width="512" height="512" rx="112" fill="url(#bgGlow)" />
+  <rect width="512" height="512" rx="112" fill="none" stroke="url(#goldGrad)" stroke-width="4" stroke-opacity="0.4" />
+
+  <!-- Core Ambient Glow -->
+  <circle cx="256" cy="256" r="180" fill="url(#goldAura)" />
+
+  <!-- Outer Sacred Geometry: Vedic Mandala Ring -->
+  <circle cx="256" cy="256" r="200" fill="none" stroke="url(#goldGrad)" stroke-width="2" stroke-opacity="0.3" stroke-dasharray="6 8" />
+  <circle cx="256" cy="256" r="184" fill="none" stroke="#F2B84B" stroke-width="1.5" stroke-opacity="0.5" />
+  
+  <!-- 8 Cardinal Direction Markers -->
+  <g stroke="url(#goldGrad)" stroke-width="2" stroke-opacity="0.6">
+    <line x1="256" y1="56" x2="256" y2="72" />
+    <line x1="256" y1="440" x2="256" y2="456" />
+    <line x1="56" y1="256" x2="72" y2="256" />
+    <line x1="440" y1="256" x2="456" y2="256" />
+    <line x1="115" y1="115" x2="126" y2="126" />
+    <line x1="397" y1="115" x2="386" y2="126" />
+    <line x1="115" y1="397" x2="126" y2="386" />
+    <line x1="397" y1="397" x2="386" y2="386" />
+  </g>
+
+  <!-- Science Dimension: Quantum Orbitals -->
+  <!-- Orbital 1 (Tilted 30 deg) -->
+  <ellipse cx="256" cy="256" rx="155" ry="58" fill="none" stroke="url(#cyanGrad)" stroke-width="2.5" stroke-opacity="0.75" transform="rotate(30 256 256)" />
+  <circle cx="390" cy="180" r="5" fill="#38D4FF" filter="url(#glow)" />
+  
+  <!-- Orbital 2 (Tilted -30 deg) -->
+  <ellipse cx="256" cy="256" rx="155" ry="58" fill="none" stroke="url(#cyanGrad)" stroke-width="2.5" stroke-opacity="0.75" transform="rotate(-30 256 256)" />
+  <circle cx="122" cy="180" r="5" fill="#38D4FF" filter="url(#glow)" />
+
+  <!-- Orbital 3 (Vertical 90 deg) -->
+  <ellipse cx="256" cy="256" rx="155" ry="58" fill="none" stroke="url(#cyanGrad)" stroke-width="2" stroke-opacity="0.45" stroke-dasharray="4 6" transform="rotate(90 256 256)" />
+
+  <!-- Inner Sacred Lotus Geometry (Vedic Yantra Triangles) -->
+  <polygon points="256,128 358,304 154,304" fill="none" stroke="url(#goldGrad)" stroke-width="2" stroke-opacity="0.5" />
+  <polygon points="256,384 154,208 358,208" fill="none" stroke="url(#goldGrad)" stroke-width="2" stroke-opacity="0.5" />
+
+  <!-- Central Luminous Core & Bindu -->
+  <circle cx="256" cy="256" r="76" fill="#080C16" stroke="url(#goldGrad)" stroke-width="3" filter="url(#glow)" />
+
+  <!-- Sacred Devanagari ॐ Symbol -->
+  <text x="256" y="278" font-family="'Noto Serif Devanagari', 'Gotu', serif" font-size="78" font-weight="bold" fill="url(#goldGrad)" text-anchor="middle" dominant-baseline="middle" filter="url(#glow)">ॐ</text>
+
+  <!-- Micro Science Coordinates HUD accents -->
+  <circle cx="256" cy="256" r="6" fill="#38D4FF" />
+</svg>
