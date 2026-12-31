@@ -74,10 +74,22 @@ jobs:
             sudo apt-get update -y && sudo apt-get install -y imagemagick
           fi
 
-      - name: Install npm dependencies
-        run: npm install --legacy-peer-deps
+      - name: Set up Bun
+        uses: oven-sh/setup-bun@v2
+        with:
+          bun-version: latest
+
+      - name: Install dependencies
+        run: |
+          if [ -f "bun.lock" ]; then
+            bun install --frozen-lockfile || bun install
+          else
+            npm install --legacy-peer-deps
+          fi
 
       - name: Build production web bundle
+        env:
+          NODE_OPTIONS: '--max-old-space-size=4096'
         run: npm run build
 
       - name: Sync Capacitor Android project
