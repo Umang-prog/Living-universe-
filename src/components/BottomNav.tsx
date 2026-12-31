@@ -195,7 +195,7 @@ export const BottomNav = memo(function BottomNav({
       onTouchStart={handleNavTouchStart}
       onTouchEnd={handleNavTouchEnd}
       style={viewportBottomInset > 0 ? {bottom: `${viewportBottomInset}px`} : undefined}
-      className={`nav-dock-fixed app-chrome-no-select z-40 border-t backdrop-blur-md pb-[env(safe-area-inset-bottom,0px)] lg:hidden ${
+      className={`nav-dock-fixed app-chrome-no-select z-40 border-t backdrop-blur-md pb-[var(--safe-bottom)] lg:hidden ${
         isVedicModern
           ? 'border-[var(--vm-border,#D8CBB4)]/80 bg-[var(--vm-surface,#FCFAF4)]/94 shadow-[0_-4px_16px_rgba(28,25,21,0.07)]'
           : 'border-white/[0.11] bg-[#060912]/90 shadow-[0_-8px_22px_rgba(0,0,0,0.62),inset_0_1px_0_rgba(255,232,184,0.12)]'

@@ -857,7 +857,7 @@ export const BookReadingChamber = memo(function BookReadingChamber({
           type="button"
           onClick={() => setIsImmersiveMode(false)}
           aria-label={t('Exit Fullscreen Reading', 'टूलबार दिखाएँ')}
-          className={`fixed top-3 right-3 z-50 inline-flex min-h-[38px] items-center gap-1.5 rounded-full border px-3.5 py-1.5 text-[11px] font-semibold shadow-lg transition active:scale-95 ${
+          className={`fixed top-[calc(0.75rem+var(--safe-top))] right-3 z-50 inline-flex min-h-[38px] items-center gap-1.5 rounded-full border px-3.5 py-1.5 text-[11px] font-semibold shadow-lg transition active:scale-95 ${
             isLightPaper
               ? 'border-[#C9B38C] bg-[#FBF9F4]/[0.97] text-[#1C1B18]'
               : 'border-white/20 bg-[#070A12]/[0.96] text-[#FFF8EC]'
@@ -869,7 +869,7 @@ export const BookReadingChamber = memo(function BookReadingChamber({
       )}
 
       {/* Top 2px Chapter & Book Progress Ribbon */}
-      <div className="relative h-1 w-full bg-black/25">
+      <div className="relative z-40 mt-[var(--safe-top)] h-1 w-full bg-black/25">
         <div
           className="h-full transition-all duration-150"
           style={{
@@ -881,7 +881,7 @@ export const BookReadingChamber = memo(function BookReadingChamber({
 
       {/* Native Android Reader Top App Bar (< sm, GPU-only transform hide with zero scroll reflow) */}
       <header
-        className={`fixed inset-x-0 top-1 z-30 flex h-[44px] shrink-0 items-center justify-between gap-1.5 px-1.5 transition-transform duration-200 will-change-transform sm:hidden ${
+        className={`fixed inset-x-0 top-0 z-30 flex min-h-[calc(44px+0.25rem+var(--safe-top))] shrink-0 items-center justify-between gap-1.5 px-1.5 pt-[calc(0.25rem+var(--safe-top))] transition-transform duration-200 will-change-transform sm:hidden ${
           isImmersiveMode
             ? 'pointer-events-none -translate-y-full opacity-0'
             : 'translate-y-0 opacity-100'
@@ -1212,7 +1212,7 @@ export const BookReadingChamber = memo(function BookReadingChamber({
         onClick={handleBookCanvasTapForImmersive}
         onTouchStart={handleChapterTouchStart}
         onTouchEnd={handleChapterTouchEnd}
-        className="reader-scroll-container flex-1 px-0 pt-[44px] pb-0 sm:px-6 sm:py-10"
+        className="reader-scroll-container flex-1 px-0 pt-[calc(44px+var(--safe-top))] pb-0 sm:px-6 sm:py-10"
       >
         <div
           ref={bookContentRef}

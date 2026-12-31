@@ -1347,7 +1347,7 @@ export function SacredFolioReader({
       ) : null}
 
       {/* Mobile Material 3 Top Sanctum Bar (< sm) */}
-      <header className="relative z-40 flex h-14 shrink-0 items-center justify-between gap-2 border-b border-white/[0.12] bg-[#070910]/[0.97] px-2 sm:hidden">
+      <header className="relative z-40 flex min-h-[calc(3.5rem+var(--safe-top))] shrink-0 items-center justify-between gap-2 border-b border-white/[0.12] bg-[#070910]/[0.97] px-2 pt-[var(--safe-top)] sm:hidden">
         <button
           type="button"
           onClick={onExitBookMode}
@@ -1405,7 +1405,7 @@ export function SacredFolioReader({
       </header>
 
       {/* Compact Top Sanctum Deck (Desktop sm:+) */}
-      <header className="relative z-40 hidden sm:flex shrink-0 flex-wrap items-center justify-between gap-1.5 border-b border-white/[0.12] bg-[#070910]/88 px-5 py-2 backdrop-blur-xl">
+      <header className="relative z-40 hidden sm:flex shrink-0 flex-wrap items-center justify-between gap-1.5 border-b border-white/[0.12] bg-[#070910]/88 px-5 pt-[calc(0.5rem+var(--safe-top))] pb-2 backdrop-blur-xl">
         <div className="flex items-center gap-2">
           <button
             type="button"

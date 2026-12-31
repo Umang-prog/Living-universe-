@@ -1152,7 +1152,7 @@ export function DualLensReader({
 
       {/* Compact Sticky Reader Bar (56px — stays well below 15% mobile sticky cap) */}
       <header
-        className={`relative z-30 shrink-0 border-b backdrop-blur-xl ${
+        className={`relative z-30 shrink-0 border-b pt-[var(--safe-top)] backdrop-blur-xl ${
           isVedicModern
             ? 'border-[#DFD4C0] bg-[#FBF9F4]/96'
             : 'border-white/[0.1] bg-[#060911]/95'

@@ -439,8 +439,17 @@
   overscroll-behavior: none;
 }
 
+:root {
+  --safe-top: max(env(safe-area-inset-top, 0px), var(--safe-area-inset-top, 0px));
+  --safe-bottom: max(env(safe-area-inset-bottom, 0px), var(--safe-area-inset-bottom, 0px));
+}
+
+.pt-safe {
+  padding-top: var(--safe-top);
+}
+
 .pb-safe {
-  padding-bottom: max(env(safe-area-inset-bottom, 0px), 0.5rem);
+  padding-bottom: max(var(--safe-bottom), 0.5rem);
 }
 
 .nav-dock-fixed {

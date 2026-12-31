@@ -2168,7 +2168,7 @@ export const EntryReader = memo(function EntryReader({
           type="button"
           onClick={() => setIsImmersiveMode(false)}
           aria-label={t('Exit Fullscreen Reading', 'टूलबार दिखाएँ')}
-          className={`fixed top-3 right-3 z-50 inline-flex min-h-[38px] items-center gap-1.5 rounded-full border px-3.5 py-1.5 text-[11px] font-semibold shadow-lg transition active:scale-95 ${
+          className={`fixed top-[calc(0.75rem+var(--safe-top))] right-3 z-50 inline-flex min-h-[38px] items-center gap-1.5 rounded-full border px-3.5 py-1.5 text-[11px] font-semibold shadow-lg transition active:scale-95 ${
             isVedicModern
               ? 'border-[#C9B38C] bg-[#FBF9F4]/[0.97] text-[#1C1B18]'
               : 'border-white/20 bg-[#05070D]/[0.96] text-[#FFF8EC]'
@@ -2181,7 +2181,7 @@ export const EntryReader = memo(function EntryReader({
 
       {/* Compact Sticky Cyber-Vedic Reader Header with Live Scroll Progress Laser (GPU-only transform hide on mobile) */}
       <header
-        className={`fixed inset-x-0 top-0 z-30 shrink-0 border-b sm:relative sm:inset-auto sm:backdrop-blur-xl transition-transform duration-200 will-change-transform ${
+        className={`fixed inset-x-0 top-0 z-30 shrink-0 border-b pt-[var(--safe-top)] sm:relative sm:inset-auto sm:backdrop-blur-xl transition-transform duration-200 will-change-transform ${
           isImmersiveMode
             ? 'pointer-events-none -translate-y-full opacity-0 sm:-mt-14'
             : 'translate-y-0 opacity-100'
@@ -2434,7 +2434,7 @@ export const EntryReader = memo(function EntryReader({
         ref={scrollRef}
         onScroll={handleScroll}
         onClick={handleCanvasTapForImmersive}
-        className="reader-scroll-container flex-1 pt-[44px] sm:pt-0"
+        className="reader-scroll-container flex-1 pt-[calc(44px+var(--safe-top))] sm:pt-0"
       >
         {/* Holographic Cyber-Vedic Hero Banner */}
         <div

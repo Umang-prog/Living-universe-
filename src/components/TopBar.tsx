@@ -127,10 +127,10 @@ export const TopBar = memo(function TopBar({
   return (
     <>
       <header
-        className={`app-chrome-no-select sticky top-0 z-30 border-b backdrop-blur-xl transition-colors duration-200 ${
+        className={`app-chrome-no-select sticky top-0 z-30 border-b pt-[var(--safe-top)] backdrop-blur-xl transition-colors duration-200 ${
           isVedicModern
             ? 'border-[var(--vm-border,#D8CBB4)]/80 bg-[var(--vm-surface,#FCFAF4)]/88 shadow-[0_6px_24px_rgba(28,25,21,0.06)]'
-            : 'border-white/[0.09] bg-[#05070E]/78 shadow-[0_8px_28px_rgba(0,0,0,0.45),inset_0_-1px_0_rgba(242,184,75,0.08)]'
+            : 'border-white/[0.09] bg-[#05070E]/92 shadow-[0_8px_28px_rgba(0,0,0,0.45),inset_0_-1px_0_rgba(242,184,75,0.08)]'
         }`}
       >
         {/* MOBILE: Ultra-Slim 42px Top App Bar */}
